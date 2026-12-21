@@ -312,10 +312,10 @@ const dictionary = [
 { w: "Спасение", f: "Избавление от опасности", t: "Исцеление души от греха и соединение с Богом" },
 { w: "Церковь", f: "Здание храма", t: "Собрание верующих во Христа" }
 ];
-let currentQuestions = [];
+let currentQuestions = new Array();
 let currentIndex = 0;
 let score = 0;
-let mistakes = [];
+let mistakes = new Array();
 function shuffle(array) {
 const arr = array.slice();
 for (let i = arr.length - 1; i > 0; i--) {
@@ -332,7 +332,7 @@ const actualCount = Math.min(requestedCount, dictionary.length);
 currentQuestions = shuffle(dictionary).slice(0, actualCount);
 currentIndex = 0;
 score = 0;
-mistakes = [];
+mistakes = new Array();
 document.getElementById('setup-screen').classList.remove('active');
 document.getElementById('result-screen').classList.remove('active');
 document.getElementById('quiz-screen').classList.add('active');
@@ -355,9 +355,8 @@ const otherPool = dictionary.filter(function(item) {
 return item.w !== q.w && item.t !== q.t && (!hasFalseFriend || item.t !== q.f);
 });
 const randomOthers = shuffle(otherPool).slice(0, otherNeeded);
-const rawOptions = [
-{ text: q.t, isCorrect: true, isFalseFriend: false }
-];
+const rawOptions = new Array();
+rawOptions.push({ text: q.t, isCorrect: true, isFalseFriend: false });
 if (hasFalseFriend) {
 rawOptions.push({ text: q.f, isCorrect: false, isFalseFriend: true });
 }
