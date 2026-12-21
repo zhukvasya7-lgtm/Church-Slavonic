@@ -1,30 +1,32 @@
 const dictionary = [
-    { w: "Абие", f: "Никогда, потом", t: "Тотчас, немедленно, сразу" },
-    { w: "Агнец", f: "Жертва вообще", t: "Ягненок (также Святой Хлеб для Причастия)" },
-    { w: "Алчба", f: "Жадность, корысть", t: "Голод, сильное желание" },
-    { w: "Безвременный", f: "Преждевременный", t: "Вечный, вне времени (о Боге)" },
-    { w: "Бездна", f: "Пропасть", t: "Океан, огромная толща воды; безграничность" },
-    { w: "Безобразный", f: "Уродливый", t: "Не имеющий вида, бесформенный" },
-    { w: "Безумный", f: "Сумасшедший", t: "Неразумный, отвергающий Бога" },
-    { w: "Бесчинный", f: "Хулиганский", t: "Нарушающий порядок, нестройный" },
-    { w: "Благий", f: "Блаженный, юродивый", t: "Добрый, хороший, полезный" },
-    { w: "Благодарный", f: "Испытывающий признательность", t: "Щедрый, дарующий благо (иногда о Боге)" },
-    { w: "Благословить", f: "Перекрестить", t: "Похвалить, пожелать добра, прославить" },
-    { w: "Блажить", f: "Капризничать, сходить с ума", t: "Прославлять, называть счастливым" },
-    { w: "Блуд", f: "Разврат", t: "Любое заблуждение, уклонение от истины" },
-    { w: "Богатство", f: "Деньги, имущество", t: "Изобилие (часто духовных даров)" },
-    { w: "Болезнь", f: "Недуг, хворь", t: "Боль, скорбь, сильное душевное страдание" },
-    { w: "Брань", f: "Ругань", t: "Война, битва, духовная борьба" },
-    { w: "Брение", f: "Бремя, тяжесть", t: "Грязь, глина, прах" },
-    { w: "Буй", f: "Буйный, агрессивный", t: "Глупый, неразумный, дерзкий" },
-    { w: "Бытие", f: "Жизнь, существование", t: "Происхождение, возникновение, сотворение" },
-    { w: "Ваяти", f: "Лепить скульптуру", t: "Вырезать, гравировать (по дереву или камню)" },
-    { w: "Ведро", f: "Емкость для воды", t: "Ясная, солнечная, тихая погода" },
-    { w: "Велий", f: "Велел", t: "Великий, большой" },
-    { w: "Вера", f: "Религия", t: "Доверие, верность, убежденность" },
-    { w: "Вещь", f: "Предмет", t: "Дело, событие, сущность, природа" },
-    { w: "Вина", f: "Проступок", t: "Причина, повод, основание" },
-    { w: "Вкус", f: "Ощущение от еды", t: "Опыт, испытание («вкусите и видите» — испытайте)" },
+    { id: 1, w: "Абие", f: "Никогда, потом", t: "Тотчас, немедленно, сразу" },
+    { id: 2, w: "Агнец", f: "Жертва вообще", t: "Ягненок (также Святой Хлеб для Причастия)" },
+    { id: 3, w: "Алчба", f: "Жадность, корысть", t: "Голод, сильное желание" },
+    { id: 4, w: "Безвременный", f: "Преждевременный", t: "Вечный, вне времени (о Боге)" },
+    { id: 5, w: "Бездна", f: "Пропасть", t: "Океан, огромная толща воды; безграничность" },
+    { id: 6, w: "Безобразный", f: "Уродливый", t: "Не имеющий вида, бесформенный" },
+    { id: 7, w: "Безумный", f: "Сумасшедший", t: "Неразумный, отвергающий Бога" },
+    { id: 8, w: "Бесчинный", f: "Хулиганский", t: "Нарушающий порядок, нестройный" },
+    { id: 9, w: "Благий", f: "Блаженный, юродивый", t: "Добрый, хороший, полезный" },
+    { id: 10, w: "Благодарный", f: "Испытывающий признательность", t: "Щедрый, дарующий благо (иногда о Боге)" },
+    { id: 11, w: "Благословить", f: "Перекрестить", t: "Похвалить, пожелать добра, прославить" },
+    { id: 12, w: "Блажить", f: "Капризничать, сходить с ума", t: "Прославлять, называть счастливым" },
+    { id: 13, w: "Блуд", f: "Разврат", t: "Любое заблуждение, уклонение от истины" },
+    { id: 14, w: "Богатство", f: "Деньги, имущество", t: "Изобилие (часто духовных даров)" },
+    { id: 15, w: "Болезнь", f: "Недуг, хворь", t: "Боль, скорбь, сильное душевное страдание" },
+    { id: 16, w: "Брань", f: "Ругань", t: "Война, битва, духовная борьба" },
+    { id: 17, w: "Брение", f: "Бремя, тяжесть", t: "Грязь, глина, прах" },
+    { id: 18, w: "Буй", f: "Буйный, агрессивный", t: "Глупый, неразумный, дерзкий" },
+    { id: 19, w: "Бытие", f: "Жизнь, существование", t: "Происхождение, возникновение, сотворение" },
+    { id: 20, w: "Ваяти", f: "Лепить скульптуру", t: "Вырезать, гравировать (по дереву или камню)" },
+    { id: 21, w: "Ведро", f: "Емкость для воды", t: "Ясная, солнечная, тихая погода" },
+    { id: 22, w: "Велий", f: "Велел", t: "Великий, большой" },
+    { id: 23, w: "Вера", f: "Религия", t: "Доверие, верность, убежденность" },
+    { id: 24, w: "Вещь", f: "Предмет", t: "Дело, событие, сущность, природа" },
+    { id: 25, w: "Вина", f: "Проступок", t: "Причина, повод, основание" },
+    { id: 26, w: "Вкус", f: "Ощущение от еды", t: "Опыт, испытание («вкусите и видите» — испытайте)" },
+    { id: 27, w: "Власть", f: "Политическая сила", t: "Право, возможность, свобода выбора" },
+    { id: 28, w: "Внезапу", f: "", t: "Вдруг, неожиданно" },
     { w: "Власть", f: "Политическая сила", t: "Право, возможность, свобода выбора" },
     { id: 29, w: "Воин", f: "Солдат", t: "Ангел (в выражении «воинство небесное»)" },
 { id: 30, w: "Воня", f: "Зловоние, дурной запах", t: "Запах вообще (чаще приятный — «воня благоухания»)" },
@@ -301,27 +303,34 @@ const dictionary = [
 { id: 300, w: "Церковь", f: "Здание храма", t: "Собрание верующих во Христа" }
 ];
 
-let currentQuestions =;
+let currentQuestions = [];
 let currentIndex = 0;
 let score = 0;
-let mistakes =;
+let mistakes = [];
 function shuffle(array) {
-return array.sort(() => Math.random() - 0.5);
+const arr = [...array];
+for (let i = arr.length - 1; i > 0; i--) {
+const j = Math.floor(Math.random() * (i + 1));
+[arr[i], arr[j]] = [arr[j], arr[i]];
+}
+return arr;
 }
 function startQuiz() {
-const section = document.getElementById('section-select').value;
-const count = parseInt(document.getElementById('question-count').value);
+const sectionEl = document.getElementById('section-select');
+const countEl = document.getElementById('question-count');
+const section = sectionEl ? sectionEl.value : 'all';
+const count = countEl ? parseInt(countEl.value, 10) : 10;
 let filteredDict = dictionary;
 if (section === 'part1') {
 filteredDict = dictionary.filter(item => item.id <= 200);
 } else if (section === 'part2') {
 filteredDict = dictionary.filter(item => item.id > 200);
 }
-const shuffledDict = shuffle([...filteredDict]);
+const shuffledDict = shuffle(filteredDict);
 currentQuestions = shuffledDict.slice(0, Math.min(count, filteredDict.length));
 currentIndex = 0;
 score = 0;
-mistakes =;
+mistakes = [];
 document.getElementById('setup-screen').classList.remove('active');
 document.getElementById('result-screen').classList.remove('active');
 document.getElementById('quiz-screen').classList.add('active');
@@ -340,16 +349,16 @@ nextBtn.style.display = 'none';
 let otherOptions = dictionary
 .filter(item => item.id !== q.id && item.t !== q.t && item.t !== q.f)
 .map(item => item.t);
-otherOptions = shuffle(otherOptions);
+otherOptions = shuffle([...new Set(otherOptions)]);
 let options = [{ text: q.t, isCorrect: true, isTrap: false }];
 if (q.f && q.f.trim() !== "") {
 options.push({ text: q.f, isCorrect: false, isTrap: true });
-options.push({ text: otherOptions, isCorrect: false, isTrap: false });
-options.push({ text: otherOptions, isCorrect: false, isTrap: false });
+options.push({ text: otherOptions[0], isCorrect: false, isTrap: false });
+options.push({ text: otherOptions[1], isCorrect: false, isTrap: false });
 } else {
-options.push({ text: otherOptions, isCorrect: false, isTrap: false });
-options.push({ text: otherOptions, isCorrect: false, isTrap: false });
-options.push({ text: otherOptions, isCorrect: false, isTrap: false });
+options.push({ text: otherOptions[0], isCorrect: false, isTrap: false });
+options.push({ text: otherOptions[1], isCorrect: false, isTrap: false });
+options.push({ text: otherOptions[2], isCorrect: false, isTrap: false });
 }
 options = shuffle(options);
 const optionsContainer = document.getElementById('options-container');
