@@ -27,7 +27,6 @@ const dictionary = [
 { id: 26, w: "Вкус", f: "Ощущение от еды", t: "Опыт, испытание («вкусите и видите» — испытайте)" },
 { id: 27, w: "Власть", f: "Политическая сила", t: "Право, возможность, свобода выбора" },
 { id: 28, w: "Внезапу", f: "", t: "Вдруг, неожиданно" },
-{ w: "Власть", f: "Политическая сила", t: "Право, возможность, свобода выбора" },
 { id: 29, w: "Воин", f: "Солдат", t: "Ангел (в выражении «воинство небесное»)" },
 { id: 30, w: "Воня", f: "Зловоние, дурной запах", t: "Запах вообще (чаще приятный — «воня благоухания»)" },
 { id: 31, w: "Восхитить", f: "Вызвать восторг", t: "Украсть, похитить, поднять вверх" },
@@ -342,27 +341,16 @@ nextBtn.style.display = 'none';
 let otherOptions = dictionary
 .filter(item => item.id !== q.id && item.t !== q.t && item.t !== q.f)
 .map(item => item.t);
-otherOptions = shuffle(otherOptions);
+otherOptions = shuffle([...new Set(otherOptions)]);
 let options = [{ text: q.t, isCorrect: true, isTrap: false }];
 if (q.f && q.f.trim() !== "") {
 options.push({ text: q.f, isCorrect: false, isTrap: true });
-options.push({ text: otherOptions, isCorrect: false, isTrap: false });
-options.push({ text: otherOptions, isCorrect: false, isTrap: false });
+options.push({ text: otherOptions[0], isCorrect: false, isTrap: false });
+options.push({ text: otherOptions[1], isCorrect: false, isTrap: false });
 } else {
-options.push({ text: otherOptions, isCorrect: false, isTrap: false });
-options.push({ text: otherOptions, isCorrect: false, isTrap: false });
-options.push({ text: otherOptions, isCorrect: false, isTrap: false });
-}
-options = shuffle(options);
-const optionsContainer = document.getElementById('options-container');
-optionsContainer.innerHTML = '';
-options.forEach(opt => {
-const btn = document.createElement('button');
-btn.className = 'option-btn';
-btn.innerText = opt.text;
-btn.onclick = () => selectAnswer(btn, opt, q);
-optionsContainer.appendChild(btn);
-});
+options.push({ text: otherOptions[0], isCorrect: false, isTrap: false });
+options.push({ text: otherOptions[1], isCorrect: false, isTrap: false });
+options.push({ text: otherOptions[2], isCorrect: false, isTrap: false });
 }
 function selectAnswer(selectedBtn, selectedOpt, question) {
 const allBtns = document.querySelectorAll('.option-btn');
