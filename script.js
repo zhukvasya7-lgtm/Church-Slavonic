@@ -307,15 +307,15 @@ let answeredCount = 0;
 let locked = false;
 
 const ranges = {
-    all:,
-    1:,
-    2:,
-    3:,
-    4:,
-    5:,
-    6:,
-    7:,
-    8: [271, 300]
+    all: new Array(1, 300),
+    1: new Array(1, 35),
+    2: new Array(36, 70),
+    3: new Array(71, 115),
+    4: new Array(116, 160),
+    5: new Array(161, 200),
+    6: new Array(201, 235),
+    7: new Array(236, 270),
+    8: new Array(271, 300)
 };
 
 function shuffle(arr) {
