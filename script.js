@@ -345,19 +345,21 @@ feedbackEl.innerHTML = '';
 const nextBtn = document.getElementById('next-btn');
 nextBtn.style.display = 'none';
 let otherOptions = dictionary
-.filter(item => item.id !== q.id && item.t !== q.t && item.t !== q.f)
-.map(item => item.t);
-otherOptions = shuffle([...new Set(otherOptions)]);
-let options = [{ text: q.t, isCorrect: true, isTrap: false }];
-if (q.f && q.f.trim() !== "") {
-options.push({ text: q.f, isCorrect: false, isTrap: true });
-options.push({ text: otherOptions[0], isCorrect: false, isTrap: false });
-options.push({ text: otherOptions[1], isCorrect: false, isTrap: false });
-} else {
-options.push({ text: otherOptions[0], isCorrect: false, isTrap: false });
-options.push({ text: otherOptions[1], isCorrect: false, isTrap: false });
-options.push({ text: otherOptions[2], isCorrect: false, isTrap: false });
-}
+            .filter(item => item.id !== q.id && item.t !== q.t && item.t !== q.f)
+            .map(item => item.t);
+        otherOptions = shuffle(otherOptions);
+
+        let options = [{ text: q.t, isCorrect: true, isTrap: false }];
+
+        if (q.f && q.f.trim() !== "") {
+            options.push({ text: q.f, isCorrect: false, isTrap: true });
+            options.push({ text: otherOptions[0], isCorrect: false, isTrap: false });
+            options.push({ text: otherOptions[1], isCorrect: false, isTrap: false });
+        } else {
+            options.push({ text: otherOptions[0], isCorrect: false, isTrap: false });
+            options.push({ text: otherOptions[1], isCorrect: false, isTrap: false });
+            options.push({ text: otherOptions[2], isCorrect: false, isTrap: false });
+        }
 options = shuffle(options);
 const optionsContainer = document.getElementById('options-container');
 optionsContainer.innerHTML = '';
