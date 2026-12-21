@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Викторина: Ложные друзья переводчика в ЦСЯ</title>
+    <style>
+        :root {
+            --primary: #4a3b32;
+            --accent: #b8860b;
+            --bg: #f9f6f0;
+            --card: #ffffff;
+            --correct: #2e7d32;
+            --wrong: #c62828;
+            --text: #2c2c2c;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: var(--card);
+            max-width: 650px;
+            width: 100%;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            border-top: 5px solid var(--accent);
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 24px;
+            margin-top: 0;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .setup-screen, .quiz-screen, .result-screen {
+            display: none;
+        }
+
+        .active {
+            display: block;
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        select {
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #362a23;
+        }
+
+        .progress-bar {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .word-box {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .word-label {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #888;
+        }
+
+        .word-title {
+            font-size: 36px;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 5px 0;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            background-color: #f4f1ea;
+            color: var(--text);
+            text-align: left;
+            padding: 15px;
+            border: 2px solid transparent;
+            font-weight: normal;
+            line-height: 1.4;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--accent);
+            background-color: #efe9dc;
+        }
+
+        .option-btn.correct {
+            background-color: #e8f5e9;
+            border-color: var(--correct);
+            color: var(--correct);
+            font-weight: 600;
+        }
+
+        .option-btn.wrong {
+            background-color: #ffebee;
+            border-color: var(--wrong);
+            color: var(--wrong);
+        }
+
+        .feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+            display: none;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .next-btn {
+            margin-top: 20px;
+            background-color: var(--accent);
+            display: none;
+        }
+
+        .next-btn:hover {
+            background-color: #9a7009;
+        }
+
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+            font-weight: bold;
+            margin: 20px auto;
+        }
+
+        .mistakes-list {
+            margin-top: 25px;
+            text-align: left;
+        }
+
+        .mistake-item {
+            background: #fff5f5;
+            border-left: 4px solid var(--wrong);
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Экран настроек -->
+    <div id="setup-screen" class="setup-screen active">
+        <h1>Церковнославянские паронимы</h1>
+        <p class="subtitle">Проверьте, насколько хорошо вы знаете «ложных друзей переводчика»</p>
+        
+        <div class="controls">
+            <label>
+                Количество вопросов:
+                <select id="question-count">
+                    <option value="10">10 вопросов</option>
+                    <option value="20">20 вопросов</option>
+                    <option value="30">30 вопросов</option>
+                    <option value="50">50 вопросов</option>
+                </select>
+            </label>
+        </div>
+
+        <button onclick="startQuiz()">Начать викторину</button>
+    </div>
+
+    <!-- Экран викторины -->
+    <div id="quiz-screen" class="quiz-screen">
+        <div class="progress-bar">
+            <span id="progress-text">Вопрос 1 из 10</span>
+            <span id="score-text">Счет: 0</span>
+        </div>
+
+        <div class="word-box">
+            <div class="word-label">Что означает в ЦСЯ слово:</div>
+            <div id="word-title" class="word-title">Слово</div>
+        </div>
+
+        <div id="options-container" class="options"></div>
+
+        <div id="feedback" class="feedback"></div>
+        <button id="next-btn" class="next-btn" onclick="nextQuestion()">Следующий вопрос</button>
+    </div>
+
+    <!-- Экран результатов -->
+    <div id="result-screen" class="result-screen">
+        <h1>Результаты викторины</h1>
+        <div id="final-score" class="score-circle">0 / 10</div>
+        <p id="result-message" style="text-align: center; font-size: 18px;"></p>
+        
+        <div id="mistakes-container" class="mistakes-list"></div>
+
+        <button onclick="resetQuiz()" style="margin-top: 20px;">Пройти еще раз</button>
+    </div>
+</div>
+
+<script>
+    // База слов из загруженного документа (выборка ключевых слов из всех разделов)
+    // Вы можете легко добавлять сюда остальные слова по аналогии: { w: "Слово", f: "Ложное значение", t: "Настоящее значение" }
+    const dictionary = [
+        { w: "Абие", f: "Никогда, потом", t: "Тотчас, немедленно, сразу" },
+        { w: "Агнец", f: "Жертва вообще", t: "Ягненок (также Святой Хлеб для Причастия)" },
+        { w: "Алчба", f: "Жадность, корысть", t: "Голод, сильное желание" },
+        { w: "Безвременный", f: "Преждевременный", t: "Вечный, вне времени (о Боге)" },
+        { w: "Бездна", f: "Пропасть", t: "Океан, огромная толща воды; безграничность" },
+        { w: "Безобразный", f: "Уродливый", t: "Не имеющий вида, бесформенный" },
+        { w: "Безумный", f: "Сумасшедший", t: "Неразумный, отвергающий Бога" },
+        { w: "Бесчинный", f: "Хулиганский", t: "Нарушающий порядок, нестройный" },
+        { w: "Благий", f: "Блаженный, юродивый", t: "Добрый, хороший, полезный" },
+        { w: "Благодарный", f: "Испытывающий признательность", t: "Щедрый, дарующий благо (иногда о Боге)" },
+        { w: "Благословить", f: "Перекрестить", t: "Похвалить, пожелать добра, прославить" },
+        { w: "Блажить", f: "Капризничать, сходить с ума", t: "Прославлять, называть счастливым" },
+        { w: "Блуд", f: "Разврат", t: "Любое заблуждение, уклонение от истины" },
+        { w: "Богатство", f: "Деньги, имущество", t: "Изобилие (часто духовных даров)" },
+        { w: "Болезнь", f: "Недуг, хворь", t: "Боль, скорбь, сильное душевное страдание" },
+        { w: "Брань", f: "Ругань", t: "Война, битва, духовная борьба" },
+        { w: "Брение", f: "Бремя, тяжесть", t: "Грязь, глина, прах" },
+        { w: "Буй", f: "Буйный, агрессивный", t: "Глупый, неразумный, дерзкий" },
+        { w: "Бытие", f: "Жизнь, существование", t: "Происхождение, возникновение, сотворение" },
+        { w: "Ваяти", f: "Лепить скульптуру", t: "Вырезать, гравировать (по дереву или камню)" },
+        { w: "Ведро", f: "Емкость для воды", t: "Ясная, солнечная, тихая погода" },
+        { w: "Велий", f: "Велел", t: "Великий, большой" },
+        { w: "Вера", f: "Религия", t: "Доверие, верность, убежденность" },
+        { w: "Вещь", f: "Предмет", t: "Дело, событие, сущность, природа" },
+        { w: "Вина", f: "Проступок", t: "Причина, повод, основание" },
+        { w: "Вкус", f: "Ощущение от еды", t: "Опыт, испытание («вкусите и видите» — испытайте)" },
+        { w: "Власть", f: "Политическая сила", t: "Право, возможность, свобода выбора" },
+        { w: "Воня", f: "Зловоние, дурной запах", t: "Запах вообще (чаще приятный — «воня благоухания»)" },
+        { w: "Восхитить", f: "Вызвать восторг", t: "Украсть, похитить, поднять вверх" },
+        { w: "Враг", f: "Неприятель (человек)", t: "Дьявол, сатана" },
+        { w: "Врач", f: "Медик", t: "Колдун, шептун (в отрицательном смысле) или Целитель (о Христе)" },
