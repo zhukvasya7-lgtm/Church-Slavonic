@@ -301,34 +301,27 @@ const dictionary = [
 { id: 300, w: "Церковь", f: "Здание храма", t: "Собрание верующих во Христа" }
 ];
 
-let currentQuestions = [];
+let currentQuestions =;
 let currentIndex = 0;
 let score = 0;
-let mistakes = [];
+let mistakes =;
 function shuffle(array) {
-const arr = [...array];
-for (let i = arr.length - 1; i > 0; i--) {
-const j = Math.floor(Math.random() * (i + 1));
-[arr[i], arr[j]] = [arr[j], arr[i]];
-}
-return arr;
+return array.sort(() => Math.random() - 0.5);
 }
 function startQuiz() {
-const sectionEl = document.getElementById('section-select');
-const countEl = document.getElementById('question-count');
-const section = sectionEl ? sectionEl.value : 'all';
-const count = countEl ? parseInt(countEl.value, 10) : 10;
+const section = document.getElementById('section-select').value;
+const count = parseInt(document.getElementById('question-count').value);
 let filteredDict = dictionary;
 if (section === 'part1') {
 filteredDict = dictionary.filter(item => item.id <= 200);
 } else if (section === 'part2') {
 filteredDict = dictionary.filter(item => item.id > 200);
 }
-const shuffledDict = shuffle(filteredDict);
+const shuffledDict = shuffle([...filteredDict]);
 currentQuestions = shuffledDict.slice(0, Math.min(count, filteredDict.length));
 currentIndex = 0;
 score = 0;
-mistakes = [];
+mistakes =;
 document.getElementById('setup-screen').classList.remove('active');
 document.getElementById('result-screen').classList.remove('active');
 document.getElementById('quiz-screen').classList.add('active');
