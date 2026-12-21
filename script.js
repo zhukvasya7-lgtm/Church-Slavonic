@@ -305,149 +305,134 @@ let currentQuestions = [];
 let currentIndex = 0;
 let score = 0;
 let mistakes = [];
-
 function shuffle(array) {
-    const arr = array.slice();
-    for (let i = arr.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        const temp = arr[i];
-        arr[i] = arr[j];
-        arr[j] = temp;
-    }
-    return arr;
+const arr = [...array];
+for (let i = arr.length - 1; i > 0; i--) {
+const j = Math.floor(Math.random() * (i + 1));
+[arr[i], arr[j]] = [arr[j], arr[i]];
 }
-
+return arr;
+}
 function startQuiz() {
-    const requestedCount = parseInt(document.getElementById('question-count').value, 10);
-    const actualCount = Math.min(requestedCount, dictionary.length);
-
-    currentQuestions = shuffle(dictionary).slice(0, actualCount);
-    currentIndex = 0;
-    score = 0;
-    mistakes = [];
-
-    document.getElementById('setup-screen').classList.remove('active');
-    document.getElementById('result-screen').classList.remove('active');
-    document.getElementById('quiz-screen').classList.add('active');
-
-    showQuestion();
+const sectionEl = document.getElementById('section-select');
+const countEl = document.getElementById('question-count');
+const section = sectionEl ? sectionEl.value : 'all';
+const count = countEl ? parseInt(countEl.value, 10) : 10;
+let filteredDict = dictionary;
+if (section === 'part1') {
+filteredDict = dictionary.filter(item => item.id <= 200);
+} else if (section === 'part2') {
+filteredDict = dictionary.filter(item => item.id > 200);
 }
-
+const shuffledDict = shuffle(filteredDict);
+currentQuestions = shuffledDict.slice(0, Math.min(count, filteredDict.length));
+currentIndex = 0;
+score = 0;
+mistakes = [];
+document.getElementById('setup-screen').classList.remove('active');
+document.getElementById('result-screen').classList.remove('active');
+document.getElementById('quiz-screen').classList.add('active');
+showQuestion();
+}
 function showQuestion() {
-    const q = currentQuestions[currentIndex];
-    document.getElementById('progress-text').textContent = 'Вопрос ' + (currentIndex + 1) + ' из ' + currentQuestions.length;
-    document.getElementById('score-text').textContent = 'Счет: ' + score;
-    document.getElementById('word-title').textContent = q.w;
-
-    const feedbackEl = document.getElementById('feedback');
-    feedbackEl.style.display = 'none';
-    feedbackEl.innerHTML = '';
-
-    const nextBtn = document.getElementById('next-btn');
-    nextBtn.style.display = 'none';
-    nextBtn.textContent = (currentIndex === currentQuestions.length - 1) ? 'Показать результаты' : 'Следующий вопрос';
-
-    const otherPool = dictionary.filter(function(item) {
-        return item.w !== q.w && item.t !== q.t && item.t !== q.f;
-    });
-    const randomTwo = shuffle(otherPool).slice(0, 2);
-
-    const rawOptions = [
-        { text: q.t, isCorrect: true, isFalseFriend: false },
-        { text: q.f, isCorrect: false, isFalseFriend: true },
-        { text: randomTwo[0].t, isCorrect: false, isFalseFriend: false },
-        { text: randomTwo[1].t, isCorrect: false, isFalseFriend: false }
-    ];
-
-    const options = shuffle(rawOptions);
-    const container = document.getElementById('options-container');
-    container.innerHTML = '';
-
-    options.forEach(function(opt) {
-        const btn = document.createElement('button');
-        btn.className = 'option-btn';
-        btn.textContent = opt.text;
-        btn.addEventListener('click', function() {
-            handleAnswer(btn, opt, q);
-        });
-        container.appendChild(btn);
-    });
+const q = currentQuestions[currentIndex];
+document.getElementById('progress-text').innerText = Вопрос ${currentIndex + 1} из ${currentQuestions.length} (№${q.id});
+document.getElementById('score-text').innerText = Счет: ${score};
+document.getElementById('word-title').innerText = q.w;
+const feedbackEl = document.getElementById('feedback');
+feedbackEl.style.display = 'none';
+feedbackEl.innerHTML = '';
+const nextBtn = document.getElementById('next-btn');
+nextBtn.style.display = 'none';
+let otherOptions = dictionary
+.filter(item => item.id !== q.id && item.t !== q.t && item.t !== q.f)
+.map(item => item.t);
+otherOptions = shuffle([...new Set(otherOptions)]);
+let options = [{ text: q.t, isCorrect: true, isTrap: false }];
+if (q.f && q.f.trim() !== "") {
+options.push({ text: q.f, isCorrect: false, isTrap: true });
+options.push({ text: otherOptions[0], isCorrect: false, isTrap: false });
+options.push({ text: otherOptions[1], isCorrect: false, isTrap: false });
+} else {
+options.push({ text: otherOptions[0], isCorrect: false, isTrap: false });
+options.push({ text: otherOptions[1], isCorrect: false, isTrap: false });
+options.push({ text: otherOptions[2], isCorrect: false, isTrap: false });
 }
-
-function handleAnswer(selectedBtn, selectedOpt, questionObj) {
-    const buttons = document.querySelectorAll('.option-btn');
-    buttons.forEach(function(btn) {
-        btn.disabled = true;
-        if (btn.textContent === questionObj.t) {
-            btn.classList.add('correct');
-        }
-    });
-
-    const feedbackEl = document.getElementById('feedback');
-    feedbackEl.style.display = 'block';
-
-    if (selectedOpt.isCorrect) {
-        score++;
-        document.getElementById('score-text').textContent = 'Счет: ' + score;
-        feedbackEl.innerHTML = '<strong>Верно!</strong> В современном русском языке это слово часто путают со значением «' + questionObj.f.toLowerCase() + '».';
-    } else {
-        selectedBtn.classList.add('wrong');
-        mistakes.push(questionObj);
-        const trapNote = selectedOpt.isFalseFriend ? 'Вы попались в ловушку «ложного друга переводчика»! ' : '';
-        feedbackEl.innerHTML = '<strong>Неверно.</strong> ' + trapNote + 'В ЦСЯ слово <b>«' + questionObj.w + '»</b> означает: <b>' + questionObj.t.toLowerCase() + '</b>.';
-    }
-
-    document.getElementById('next-btn').style.display = 'block';
+options = shuffle(options);
+const optionsContainer = document.getElementById('options-container');
+optionsContainer.innerHTML = '';
+options.forEach(opt => {
+const btn = document.createElement('button');
+btn.className = 'option-btn';
+btn.innerText = opt.text;
+btn.onclick = () => selectAnswer(btn, opt, q);
+optionsContainer.appendChild(btn);
+});
 }
-
+function selectAnswer(selectedBtn, selectedOpt, question) {
+const allBtns = document.querySelectorAll('.option-btn');
+allBtns.forEach(btn => btn.disabled = true);
+const feedbackEl = document.getElementById('feedback');
+feedbackEl.style.display = 'block';
+const trapNote = (question.f && question.f.trim() !== "")
+? <br>Ложное современное значение: <em>«${question.f}»</em>.
+: '';
+if (selectedOpt.isCorrect) {
+selectedBtn.classList.add('correct');
+score++;
+document.getElementById('score-text').innerText = Счет: ${score};
+feedbackEl.innerHTML = ✅ <strong>Верно!</strong>${trapNote};
+} else {
+selectedBtn.classList.add('wrong');
+allBtns.forEach(btn => {
+if (btn.innerText === question.t) {
+btn.classList.add('correct');
+}
+});
+mistakes.push(question);
+if (selectedOpt.isTrap) {
+feedbackEl.innerHTML = ❌ <strong>Вы попались в ловушку!</strong> «${question.f}» — это ложное значение (современный пароним).<br>Настоящее значение в ЦСЯ: <strong>${question.t}</strong>.;
+} else {
+feedbackEl.innerHTML = ❌ <strong>Неверно.</strong><br>Настоящее значение в ЦСЯ: <strong>${question.t}</strong>.${trapNote};
+}
+}
+const nextBtn = document.getElementById('next-btn');
+nextBtn.innerText = (currentIndex + 1 === currentQuestions.length) ? 'Показать результаты' : 'Следующий вопрос';
+nextBtn.style.display = 'block';
+}
 function nextQuestion() {
-    currentIndex++;
-    if (currentIndex < currentQuestions.length) {
-        showQuestion();
-    } else {
-        showResults();
-    }
+currentIndex++;
+if (currentIndex < currentQuestions.length) {
+showQuestion();
+} else {
+showResults();
 }
-
+}
 function showResults() {
-    document.getElementById('quiz-screen').classList.remove('active');
-    document.getElementById('result-screen').classList.add('active');
-
-    const total = currentQuestions.length;
-    document.getElementById('final-score').textContent = score + ' / ' + total;
-
-    const percent = Math.round((score / total) * 100);
-    let msg = '';
-    if (percent === 100) {
-        msg = 'Безупречно! Вы отлично читаете церковнославянские тексты.';
-    } else if (percent >= 70) {
-        msg = 'Хороший результат! Большинство «ложных друзей» вас не обманули.';
-    } else {
-        msg = 'Неплохая тренировка! Стоит повторить слова из списка ниже.';
-    }
-    document.getElementById('result-message').textContent = msg;
-
-    const mistakesContainer = document.getElementById('mistakes-container');
-    if (mistakes.length === 0) {
-        mistakesContainer.innerHTML = '';
-    } else {
-        let html = '<h3>Работа над ошибками:</h3>';
-        mistakes.forEach(function(m) {
-            html += '<div class="mistake-item">' +
-                '<strong>' + m.w + '</strong><br>' +
-                '✅ Настоящее значение: ' + m.t + '<br>' +
-                '❌ Ложное значение: ' + m.f +
-                '</div>';
-        });
-        mistakesContainer.innerHTML = html;
-    }
+document.getElementById('quiz-screen').classList.remove('active');
+document.getElementById('result-screen').classList.add('active');
+document.getElementById('final-score').innerText = ${score} / ${currentQuestions.length};
+const percent = Math.round((score / currentQuestions.length) * 100);
+let msg = '';
+if (percent === 100) msg = 'Блестяще! Вы не попались ни в одну ловушку!';
+else if (percent >= 75) msg = 'Отличный результат! Вы хорошо знаете церковнославянскую лексику.';
+else if (percent >= 50) msg = 'Неплохо, но некоторые «ложные друзья» все же смогли вас запутать.';
+else msg = 'Хорошая тренировка! Попробуйте еще раз, чтобы запомнить сложные слова.';
+document.getElementById('result-message').innerText = msg;
+const mistakesContainer = document.getElementById('mistakes-container');
+mistakesContainer.innerHTML = '';
+if (mistakes.length > 0) {
+mistakesContainer.innerHTML = 'Работа над ошибками:';
+mistakes.forEach(m => {
+const div = document.createElement('div');
+div.className = 'mistake-item';
+const falsePart = (m.f && m.f.trim() !== "") ? <br><span style="color: #c62828;">Ложное:</span> ${m.f} : '';
+div.innerHTML = <strong>№${m.id}. ${m.w}</strong>${falsePart}<br><span style="color: #2e7d32;">Настоящее:</span> ${m.t};
+mistakesContainer.appendChild(div);
+});
 }
-
+}
 function resetQuiz() {
-    document.getElementById('result-screen').classList.remove('active');
-    document.getElementById('setup-screen').classList.add('active');
+document.getElementById('result-screen').classList.remove('active');
+document.getElementById('setup-screen').classList.add('active');
 }
-
-document.getElementById('start-btn').addEventListener('click', startQuiz);
-document.getElementById('next-btn').addEventListener('click', nextQuestion);
-document.getElementById('reset-btn').addEventListener('click', resetQuiz);
